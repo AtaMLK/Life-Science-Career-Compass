@@ -31,6 +31,7 @@ function servicePreferredLanguage(attributeLang,country){
   let zone="";try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}
   if(zone==="Europe/Istanbul")return "tr";
   if(["Europe/Berlin","Europe/Vienna","Europe/Zurich","Europe/Busingen","Europe/Vaduz"].includes(zone))return "de";
+  if(zone)return "en"; // All other known time zones: English by default.
   const browser=String((typeof navigator!=="undefined"&&navigator.language)||"").toLowerCase();
   if(browser==="de"||/^de-(de|at|ch|li)(-|$)/.test(browser))return "de";
   if(browser==="tr"||/^tr-tr(-|$)/.test(browser))return "tr";
