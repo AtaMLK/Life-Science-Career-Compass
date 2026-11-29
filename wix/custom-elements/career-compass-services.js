@@ -16,6 +16,29 @@ en:{eyebrow:"LIFE SCIENCE CAREER COMPASS / SERVICES",hero1:"Make your experience
 de:{eyebrow:"LIFE SCIENCE CAREER COMPASS / LEISTUNGEN",hero1:"Nutzen Sie Ihre Erfahrung",hero2:"für Ihre Zukunft.",subtitle:"Der nächste Schritt verdient Klarheit. Entdecken Sie individuelle Unterstützung für Karriereplanung, Bewerbungen und Vorstellungsgespräche.",intro:"WOBEI KANN ICH SIE UNTERSTÜTZEN?",section:"Unterstützung, wenn es darauf ankommt.",categories:["Die Richtung finden","Ihre Geschichte erzählen","Den nächsten Schritt gestalten"],categoryText:["Möglichkeiten in Industrie und Wissenschaft entdecken.","Ihren wissenschaftlichen Hintergrund überzeugend präsentieren.","Sicher in Gespräche und Entscheidungen gehen."],pricing:"Klare Leistungen. Transparente Preise.",choose:"Wählen Sie eine Leistung für Details und Preise",individual:"Einzelberatung",small:"Kleingruppe (bis 4)",group:"Gruppe (bis 8)",duration:"Dauer",ask:"LEISTUNG ANFRAGEN ↗",note:"Preise aus der Leistungsbroschüre; vor Buchung bestätigen lassen. Gruppenangebote nach Verfügbarkeit.",contact:"Sie wissen noch nicht, wo Sie starten?",contactAction:"SPRECHEN WIR ÜBER IHRE ZIELE ↗",back:"← ZUR STARTSEITE",counter:"LEISTUNGEN"},
 tr:{eyebrow:"LIFE SCIENCE CAREER COMPASS / HİZMETLER",hero1:"Deneyiminizi",hero2:"geleceğinize taşıyın.",subtitle:"Bir sonraki adımınız netliği hak ediyor. Kariyer planlaması, başvurular ve mülakatlar için kişiye özel desteği keşfedin.",intro:"NASIL DESTEK OLABİLİRİZ?",section:"Önemli adımlar için doğru destek.",categories:["Yönünüzü bulun","Hikâyenizi anlatın","Sonraki adıma hazırlanın"],categoryText:["Sektör ve akademideki fırsatları keşfedin.","Bilimsel birikiminizi güçlü başvurulara dönüştürün.","Önemli görüşme ve kararlara hazırlanın."],pricing:"Şeffaf seçenekler. Net fiyatlar.",choose:"Detaylar ve ücretler için bir hizmet seçin",individual:"Bireysel",small:"Küçük grup (4 kişiye kadar)",group:"Grup (8 kişiye kadar)",duration:"Süre",ask:"BU HİZMETİ SOR ↗",note:"Fiyatlar hizmet broşüründen alınmıştır; rezervasyondan önce teyit edilmelidir. Grup seçenekleri uygunluğa bağlıdır.",contact:"Nereden başlayacağınızdan emin değil misiniz?",contactAction:"BİRLİKTE PLANLAYALIM ↗",back:"← ANA SAYFAYA DÖN",counter:"HİZMETLER"}
 };
+/* Browser language/timezone are country approximations; "geo-country" can
+ * be supplied later by a trusted Wix country lookup for exact routing. */
+function servicePreferredLanguage(attributeLang,country){
+  const clean=value=>["de","en","tr"].includes(String(value||"").toLowerCase())?String(value).toLowerCase():null;
+  const explicit=clean(attributeLang);if(explicit)return explicit;
+  const query=clean(new URLSearchParams(window.location.search).get("lang"));if(query)return query;
+  let saved=null;try{saved=clean(window.localStorage.getItem("career-compass-language"))}catch{}
+  if(saved)return saved;
+  const c=String(country||"").toUpperCase();
+  if(["DE","AT","CH","LI"].includes(c))return "de";
+  if(c==="TR")return "tr";
+  if(c)return "en";
+  let zone="";try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}
+  if(zone==="Europe/Istanbul")return "tr";
+  if(["Europe/Berlin","Europe/Vienna","Europe/Zurich","Europe/Busingen","Europe/Vaduz"].includes(zone))return "de";
+  const browser=String((typeof navigator!=="undefined"&&navigator.language)||"").toLowerCase();
+  if(browser==="de"||/^de-(de|at|ch|li)(-|$)/.test(browser))return "de";
+  if(browser==="tr"||/^tr-tr(-|$)/.test(browser))return "tr";
+  return browser?"en":"de";
+}
+function rememberServiceLanguage(lang){
+  try{window.localStorage.setItem("career-compass-language",lang)}catch{}
+}
 const style=`
 :host{display:block;width:100%;font-family:Arial,Helvetica,sans-serif;color:#14272b}*{box-sizing:border-box}button,a{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #0b8086;outline-offset:3px}
 .header{background:#f4f2e9;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 5%;font-size:12px;font-weight:800}.header nav{display:flex;gap:11px}.header nav button{border:0;background:transparent;font-size:11px;padding:5px}.header nav button[aria-pressed=true]{color:#087989;text-decoration:underline;text-underline-offset:5px}
@@ -24,14 +47,16 @@ const style=`
 .chapters{background:#f4f2e9;display:grid;gap:15px;padding:0 6% 100px}.chapter{display:grid;grid-template-columns:40% 60%;gap:0;overflow:hidden;min-height:380px}.chapter:nth-child(1){background:#bbe8e5}.chapter:nth-child(2){background:#f5c9b4}.chapter:nth-child(3){background:#dce8b5}.chapter .visual{min-height:380px;background:center/cover}.chapter:nth-child(1) .visual{background-image:url("https://life-science-career-compass.vercel.app/assets/farzaneh/interview-session.jpg")}.chapter:nth-child(2) .visual{background-image:url("https://life-science-career-compass.vercel.app/assets/farzaneh/application-desk.jpg")}.chapter:nth-child(3) .visual{background-image:url("https://life-science-career-compass.vercel.app/assets/farzaneh/coaching-session.jpg")}.chapter .copy{padding:50px 9%}.chapter h3{font:400 clamp(35px,3.8vw,62px)/1.08 Georgia,serif;letter-spacing:-.055em;margin:26px 0 18px}.chapter p{font-size:15px;line-height:1.75}.chapter .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chapter .chip{background:#ffffff5c;padding:9px 13px;border:1px solid #233e3c26;font-size:12px;font-weight:700}
 .pricing{background:#f0f0e7;padding:100px 7%;scroll-margin-top:30px}.pricing h2{font-size:clamp(46px,5vw,80px)}.pricing .lead{font-size:15px;margin:0 0 40px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}.options{display:grid}.options button{display:flex;align-items:center;gap:14px;width:100%;background:transparent;text-align:left;padding:18px 4px;border:0;border-bottom:1px solid #173c3d33;color:inherit}.options button[aria-pressed=true]{color:#007e82;background:#e1ece6}.options button strong{flex:1;font:400 20px Georgia,serif}.options button small{font-size:10px;color:#6a8d87}.details{position:sticky;top:25px;padding:34px;background:#bfe6df;border-radius:8px}.details h3{font:400 clamp(36px,4vw,59px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:25px 0}.details p{font-size:14px;line-height:1.8}.rate{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #345a5655;padding:17px 0;font-size:14px}.rate strong{font:400 27px Georgia,serif}.details .note{font-size:12px}.details .request{display:block;background:#142a30;color:#fff;padding:17px;font-size:12px;font-weight:800;margin-top:24px}
 .contact{background:#142830;color:#f4f2e9;padding:95px 7%}.contact h2{font-size:clamp(48px,6vw,85px)}.contact a{display:inline-block;border-bottom:1px solid;padding-bottom:12px;font-weight:800;font-size:14px}
-@media(max-width:730px){.header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.hero .copy{padding:70px 7%}.hero h1{font-size:clamp(48px,11vw,72px)}.hero .visual{min-height:290px}.intro{padding:70px 7% 40px}.chapters{padding:0 5% 70px}.chapter{grid-template-columns:1fr}.chapter .visual{min-height:245px}.chapter .copy{padding:40px 7%}.chapter h3{font-size:44px}.pricing{padding:75px 7%}.layout{grid-template-columns:1fr;gap:28px}.details{position:static}.contact{padding:75px 7%}}
+.contact .contacts{margin-top:48px;border-top:1px solid #e3eee477;padding-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 18px}
+.contact .contacts a,.contact .contacts span{display:block;font-size:12px;line-height:1.5;border:0;padding:0;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:730px){.header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.hero .copy{padding:70px 7%}.hero h1{font-size:clamp(48px,11vw,72px)}.hero .visual{min-height:290px}.intro{padding:70px 7% 40px}.chapters{padding:0 5% 70px}.chapter{grid-template-columns:1fr}.chapter .visual{min-height:245px}.chapter .copy{padding:40px 7%}.chapter h3{font-size:44px}.pricing{padding:75px 7%}.layout{grid-template-columns:1fr;gap:28px}.details{position:static} .contact{padding:75px 7%}.contact .contacts{grid-template-columns:1fr;gap:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 `;
 class CareerCompassServices extends HTMLElement{
- constructor(){super();this.attachShadow({mode:"open"});this.lang="en";this.selected="industry"}
- static get observedAttributes(){return["lang","home-url"]}
- connectedCallback(){const requested=this.getAttribute("lang")||new URLSearchParams(window.location.search).get("lang");this.lang=ui[requested]?requested:"en";this.render()}
- attributeChangedCallback(name){if(this.isConnected){if(name==="lang"){const requested=this.getAttribute("lang");if(ui[requested])this.lang=requested;}this.render()}}
+ constructor(){super();this.attachShadow({mode:"open"});this.lang="de";this.selected="industry"}
+ static get observedAttributes(){return["lang","geo-country","home-url"]}
+ connectedCallback(){this.lang=servicePreferredLanguage(this.getAttribute("lang"),this.getAttribute("geo-country"));this.render()}
+ attributeChangedCallback(name){if(this.isConnected){if(name==="lang"||name==="geo-country")this.lang=servicePreferredLanguage(this.getAttribute("lang"),this.getAttribute("geo-country"));this.render()}}
  node(tag,cl,text){const el=document.createElement(tag);if(cl)el.className=cl;if(text!==undefined)el.textContent=text;return el}
  render(){
   const u=ui[this.lang],root=this.shadowRoot;root.replaceChildren();
@@ -52,7 +77,7 @@ class CareerCompassServices extends HTMLElement{
   });
   header.append(back);
   const nav=this.node("nav");nav.setAttribute("aria-label","Languages");
-  ["en","de","tr"].forEach(lang=>{const btn=this.node("button",null,lang.toUpperCase());btn.type="button";btn.setAttribute("aria-pressed",String(lang===this.lang));btn.addEventListener("click",()=>{this.lang=lang;this.render()});nav.append(btn)});
+  ["de","en","tr"].forEach(lang=>{const btn=this.node("button",null,lang.toUpperCase());btn.type="button";btn.setAttribute("aria-pressed",String(lang===this.lang));btn.addEventListener("click",()=>{this.lang=lang;rememberServiceLanguage(lang);this.render()});nav.append(btn)});
   header.append(nav);root.append(header);
   const hero=this.node("section","hero"),heroCopy=this.node("div","copy"),heroVisual=this.node("div","visual");
   heroCopy.append(this.node("span","eyebrow",u.eyebrow));const title=this.node("h1");title.append(document.createTextNode(u.hero1+" "),this.node("em",null,u.hero2));heroCopy.append(title,this.node("p",null,u.subtitle));
@@ -77,7 +102,15 @@ class CareerCompassServices extends HTMLElement{
   offerings.forEach((o,i)=>{const btn=this.node("button");btn.type="button";btn.dataset.service=o.id;btn.append(this.node("small",null,String(i+1).padStart(2,"0")),this.node("strong",null,o[this.lang]),this.node("span",null,"↗"));btn.addEventListener("click",()=>{show(o.id);if(window.matchMedia("(max-width:730px)").matches)details.scrollIntoView({behavior:"smooth",block:"start"})});options.append(btn)});
   layout.append(options,details);pricing.append(layout);root.append(pricing);show(this.selected);
   const contact=this.node("section","contact");contact.append(this.node("span","eyebrow","DR. FARZANEH HÄHNDEL"),this.node("h2",null,u.contact));
-  const cta=this.node("a",null,u.contactAction);cta.href="mailto:Ls.career-compass@mail.de?subject="+encodeURIComponent("Career coaching inquiry");contact.append(cta);root.append(contact);
+  const cta=this.node("a",null,u.contactAction);cta.href="mailto:Ls.career-compass@mail.de?subject="+encodeURIComponent("Career coaching inquiry");contact.append(cta);
+  const details=this.node("div","contacts");
+  const telephone=this.node("a",null,"☎ +49 157 85331977");telephone.href="tel:+4915785331977";
+  const telegram=this.node("a",null,"Telegram: @Lifescience_CareerCompass_DE");telegram.href="https://t.me/Lifescience_CareerCompass_DE";telegram.target="_blank";telegram.rel="noopener noreferrer";
+  const email=this.node("a",null,"✉ Ls.career-compass@mail.de");email.href="mailto:Ls.career-compass@mail.de";
+  const linkedin=this.node("a",null,"LinkedIn: /in/fhaehndel ↗");linkedin.href="https://www.linkedin.com/in/fhaehndel";linkedin.target="_blank";linkedin.rel="noopener noreferrer";
+  const location={de:"In Deutschland ansässig",en:"Based in Germany",tr:"Almanya'da yerleşik"}[this.lang];
+  details.append(telephone,telegram,email,linkedin,this.node("span",null,location),this.node("span",null,"Deutsch · English · Türkçe"));
+  contact.append(details);root.append(contact);
  }
 }
 if(!customElements.get("career-compass-services"))customElements.define("career-compass-services",CareerCompassServices);
