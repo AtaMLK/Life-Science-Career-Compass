@@ -40,6 +40,12 @@ function servicePreferredLanguage(attributeLang,country){
 function rememberServiceLanguage(lang){
   try{window.localStorage.setItem("career-compass-language",lang)}catch{}
 }
+const billingDetails={
+ de:{label:"RECHNUNG & STEUERN",title:"Transparent und ordnungsgemäß abgerechnet.",body:"Meine selbstständige Karriere- und Bewerbungscoaching-Tätigkeit ist in Deutschland angemeldet. Für gebuchte Leistungen stelle ich eine Rechnung aus.",tax:"Sofern die Kleinunternehmerregelung nach § 19 UStG Anwendung findet, erfolgt die Rechnungsstellung ohne gesonderten Ausweis der Umsatzsteuer."},
+ en:{label:"INVOICING & TAX",title:"Clear and transparent invoicing.",body:"My self-employed career and application coaching activity is registered in Germany. Invoices are issued for booked services.",tax:"Where the small-business scheme under § 19 of the German VAT Act applies, VAT is not charged separately."},
+ tr:{label:"FATURA VE VERGİ",title:"Şeffaf ve resmî faturalandırma.",body:"Kariyer ve başvuru koçluğu faaliyetim Almanya'da kayıtlıdır. Satın alınan hizmetler için fatura düzenlenir.",tax:"Alman Kleinunternehmerregelung (§ 19 UStG) uygulanabildiği durumda ayrıca KDV gösterilmez."}
+};
+
 const style=`
 :host{display:block;width:100%;font-family:Arial,Helvetica,sans-serif;color:#14272b}*{box-sizing:border-box}button,a{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #0b8086;outline-offset:3px}
 .header{background:#f4f2e9;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 5%;font-size:12px;font-weight:800}.header nav{display:flex;gap:11px}.header nav button{border:0;background:transparent;font-size:11px;padding:5px}.header nav button[aria-pressed=true]{color:#087989;text-decoration:underline;text-underline-offset:5px}
@@ -50,6 +56,14 @@ const style=`
 .contact{background:#142830;color:#f4f2e9;padding:95px 7%}.contact h2{font-size:clamp(48px,6vw,85px)}.contact a{display:inline-block;border-bottom:1px solid;padding-bottom:12px;font-weight:800;font-size:14px}
 .contact .contacts{margin-top:48px;border-top:1px solid #e3eee477;padding-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 18px}
 .contact .contacts a,.contact .contacts span{display:block;font-size:12px;line-height:1.5;border:0;padding:0;font-weight:600;overflow-wrap:anywhere}
+.billing-notice{padding:70px 7%;background:#e0eee6;color:#132e33}
+.billing-notice .content{max-width:1000px;margin:auto}
+.billing-notice .eyebrow{display:block;font-size:11px;font-weight:800;letter-spacing:.14em}
+.billing-notice h2{font:400 clamp(39px,4.5vw,67px)/1.1 Georgia,serif;letter-spacing:-.055em;margin:28px 0}
+.billing-notice p{font-size:15px;line-height:1.75}
+.billing-notice .tax{font-size:13px;color:#395f5b}
+.contact .legal-links{border-top:1px solid #c3d8d35e;margin-top:37px;padding-top:25px;display:flex;flex-wrap:wrap;gap:20px}
+.contact .legal-links a{color:#f4f2e9;border:0;text-decoration:underline;text-underline-offset:5px;font-size:12px}
 @media(max-width:730px){.header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.hero .copy{padding:70px 7%}.hero h1{font-size:clamp(48px,11vw,72px)}.hero .visual{min-height:290px}.intro{padding:70px 7% 40px}.chapters{padding:0 5% 70px}.chapter{grid-template-columns:1fr}.chapter .visual{min-height:245px}.chapter .copy{padding:40px 7%}.chapter h3{font-size:44px}.pricing{padding:75px 7%}.layout{grid-template-columns:1fr;gap:28px}.details{position:static} .contact{padding:75px 7%}.contact .contacts{grid-template-columns:1fr;gap:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 `;
@@ -102,6 +116,9 @@ class CareerCompassServices extends HTMLElement{
   };
   offerings.forEach((o,i)=>{const btn=this.node("button");btn.type="button";btn.dataset.service=o.id;btn.append(this.node("small",null,String(i+1).padStart(2,"0")),this.node("strong",null,o[this.lang]),this.node("span",null,"↗"));btn.addEventListener("click",()=>{show(o.id);if(window.matchMedia("(max-width:730px)").matches)details.scrollIntoView({behavior:"smooth",block:"start"})});options.append(btn)});
   layout.append(options,details);pricing.append(layout);root.append(pricing);show(this.selected);
+  const bill=billingDetails[this.lang],billing=this.node("section","billing-notice"),billingInner=this.node("div","content");
+  billingInner.append(this.node("span","eyebrow",bill.label),this.node("h2",null,bill.title),this.node("p",null,bill.body),this.node("p","tax",bill.tax));
+  billing.append(billingInner);root.append(billing);
   const contact=this.node("section","contact");contact.append(this.node("span","eyebrow","DR. FARZANEH HÄHNDEL"),this.node("h2",null,u.contact));
   const cta=this.node("a",null,u.contactAction);cta.href="mailto:Ls.career-compass@mail.de?subject="+encodeURIComponent("Career coaching inquiry");contact.append(cta);
   const contactItems=this.node("div","contacts");
@@ -111,7 +128,15 @@ class CareerCompassServices extends HTMLElement{
   const linkedin=this.node("a",null,"LinkedIn: /in/fhaehndel ↗");linkedin.href="https://www.linkedin.com/in/fhaehndel";linkedin.target="_blank";linkedin.rel="noopener noreferrer";
   const location={de:"In Deutschland ansässig",en:"Based in Germany",tr:"Almanya'da yerleşik"}[this.lang];
   contactItems.append(telephone,telegram,email,linkedin,this.node("span",null,location),this.node("span",null,"Deutsch · English · Türkçe"));
-  contact.append(contactItems);root.append(contact);
+  const legal=this.node("nav","legal-links");legal.setAttribute("aria-label","Legal information");
+  [["Impressum","/impressum"],["Datenschutzerklärung","/datenschutz"]].forEach(([label,path])=>{
+    const anchor=this.node("a",null,label);anchor.href=path;anchor.target="_top";
+    anchor.addEventListener("click",(event)=>{
+      event.preventDefault();
+      this.dispatchEvent(new CustomEvent("compassNavigate",{detail:{path,lang:this.lang},bubbles:true,composed:true}));
+    });legal.append(anchor);
+  });
+  contact.append(contactItems,legal);root.append(contact);
  }
 }
 if(!customElements.get("career-compass-services"))customElements.define("career-compass-services",CareerCompassServices);
