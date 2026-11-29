@@ -537,8 +537,8 @@ article.hero-original{display:block;position:relative;overflow:hidden;min-height
   border-radius:46% 46% 4% 4%!important;
 }
 .hero-original .side-note{
-  width:204px!important;height:77px!important;
-  right:2.5%!important;top:490px!important;bottom:auto!important;left:auto!important;
+  width:204px!important;height:110px!important;
+  right:2.5%!important;top:462px!important;bottom:auto!important;left:auto!important;
   transform:none!important;padding:12px 14px!important;max-width:none!important;
   box-sizing:border-box;z-index:5!important;
 }
@@ -557,7 +557,7 @@ article.hero-original{display:block;position:relative;overflow:hidden;min-height
    left:auto!important;top:auto!important;bottom:48px!important;
  }
  .hero-original .side-note{
-   width:167px!important;height:78px!important;top:auto!important;bottom:57px!important;
+   width:167px!important;height:116px!important;top:auto!important;bottom:57px!important;
    left:4%!important;right:auto!important;max-width:none!important;
  }
  .hero-original .action{position:relative!important;z-index:6!important}
