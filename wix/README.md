@@ -46,3 +46,33 @@ Wix's standard Custom Element script cannot call the Wix location API directly, 
 **Important:** According to the Wix site-location documentation, `to()` does **not work in ordinary Editor Preview**. This is a Wix limitation, not a JavaScript bug. Use Pages & Menu to inspect Home and Services independently in Preview. To verify actual cross-page navigation, a supported testing/deployment context is required; do not publish the client's public site without approval. Wix Test Sites require an already-published base site and are handled through Release Manager, so availability must be verified before relying on one.
 
 The page slug must be `services`. These event handlers preserve the selected language as `?lang=en|de|tr`. The Services page script defaults to Home `/`.
+
+## German legal pages requested by the site owner (29 November 2026)
+
+Prepared editable German-language drafts:
+- `wix/legal/IMPRESSUM-DE.md` — § 5 DDG imprint.
+- `wix/legal/DATENSCHUTZERKLAERUNG-DE.md` — GDPR privacy statement tailored to the current Wix custom elements and their external dependencies.
+
+**These are review drafts, not legal advice and NOT ready to publish.** No legal service address, register data, tax number, processor details or actual analytics settings have been invented. Wix currently has apps including Wix Invoices, Wix Payments and Wix Events & Tickets; verify active data flows before finalizing privacy information.
+
+### Add legal pages through Wix Editor
+
+1. The existing **Privacy Policy** page can be reused as **Datenschutzerklärung**. Set its URL slug to `datenschutz`. Copy the draft text into native Wix text elements only after completing and checking all marked fields. Remove all square-bracket review instructions before publication.
+2. Create another regular page **Impressum** with URL slug `impressum` and use the completed German imprint text.
+3. Both Wix Custom Element JS files now show Impressum / Datenschutzerklärung links in the contact/footer section and a German-initial business/invoice notice.
+4. Replace the Home and Services Custom Element files with their current branch versions; replace the Home/Services **Page Code** with `wix/velo-page-code/home.js` and `services.js` so legal links send navigation events. Ensure element IDs match the code: `careerHomeElement` and `careerServicesElement`.
+5. Use Wix Editor Preview to inspect each individual page. Wix's frontend location navigation is not supported in standard preview. Do not use the public site URL to test unpublished pages.
+
+### Owner details and confirmations required before launch
+
+- Complete **ladungsfähige Anschrift** (street, house number, postcode, city, Germany), business legal form, applicable IDs.
+- Confirmation from Farzaneh / tax adviser that the declared activity and current applicability of the **Kleinunternehmerregelung under § 19 UStG** are factually correct.
+- Confirm all actual Wix forms, cookie consent, analytics, Events, invoice and payment features, external Vercel images, Telegram, LinkedIn and storage/retention practices.
+- Qualified legal review of the Impressum and GDPR privacy statement. Check legal links throughout both pages and Wix's native header/footer.
+
+Source laws:
+- https://www.gesetze-im-internet.de/ddg/__5.html
+- https://www.gesetze-im-internet.de/ustg_1980/__19.html
+- https://www.gesetze-im-internet.de/ustdv_1980/__34a.html
+- https://www.gesetze-im-internet.de/ttdsg/__25.html
+- https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
