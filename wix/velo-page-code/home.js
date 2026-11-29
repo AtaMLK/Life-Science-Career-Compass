@@ -6,8 +6,8 @@ import wixLocationFrontend from 'wix-location-frontend';
 $w.onReady(() => {
   $w('#careerHomeElement').on('compassNavigate', (event) => {
     const { path, lang } = event.detail || {};
-    if (path !== '/services') return;
+    if (!["/services","/impressum","/datenschutz"].includes(path)) return;
     const language = ['en', 'de', 'tr'].includes(lang) ? lang : 'en';
-    wixLocationFrontend.to('/services?lang=' + encodeURIComponent(language));
+    wixLocationFrontend.to(path + '?lang=' + encodeURIComponent(language));
   });
 });
