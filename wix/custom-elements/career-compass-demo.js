@@ -238,6 +238,12 @@ function rememberCompassLanguage(language){
   try{window.localStorage.setItem("career-compass-language",language)}catch{}
 }
 
+const businessNotice={
+ de:{label:"OFFIZIELL ANGEMELDETE TÄTIGKEIT IN DEUTSCHLAND",title:"Persönliche Beratung. Transparente Rechnungsstellung.",intro:"Meine selbstständige Tätigkeit als Karriere- und Bewerbungscoachin ist in Deutschland angemeldet. Für gebuchte Beratungs- und Coachingleistungen stelle ich eine ordnungsgemäße Rechnung aus.",tax:"Sofern die Voraussetzungen der Kleinunternehmerregelung gemäß § 19 UStG erfüllt sind, erfolgt die Rechnungsstellung ohne gesonderten Ausweis der Umsatzsteuer."},
+ en:{label:"REGISTERED SELF-EMPLOYED ACTIVITY IN GERMANY",title:"Personal coaching. Clear invoicing.",intro:"My self-employed career and application coaching activity is registered in Germany. Proper invoices can be issued for booked coaching and consulting services.",tax:"Where the German small-business exemption under Section 19 UStG applies, invoices are issued without separately charging VAT."},
+ tr:{label:"ALMANYA'DA KAYITLI SERBEST MESLEK FAALİYETİ",title:"Kişisel danışmanlık. Şeffaf faturalandırma.",intro:"Kariyer ve başvuru koçluğu faaliyetim Almanya'da resmî olarak kayıtlıdır. Satın alınan danışmanlık hizmetleri için usulüne uygun fatura düzenlenir.",tax:"Alman Küçük İşletme Düzenlemesi (§ 19 UStG) koşulları sağlandığında faturalarda ayrıca KDV gösterilmez."}
+};
+
 const styles = `
 :host { display:block; width:100%; color:#14272b; font-family:Arial,Helvetica,sans-serif; }
 * {box-sizing:border-box}
@@ -569,6 +575,16 @@ article.hero-original{display:block;position:relative;overflow:hidden;min-height
  .hero-original .portrait,.hero-original.is-german .portrait{width:74%!important;height:310px!important}
 }
 
+/* Registered practice / invoicing notice and legal footer */
+.business-notice{background:#d6eee7;color:#14343a;padding:67px 7%;display:grid;grid-template-columns:.8fr 1.2fr;gap:7%;align-items:start}
+.business-notice .label{font-weight:800;font-size:10px;letter-spacing:.14em}
+.business-notice h2{font:400 clamp(34px,4.2vw,63px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:0 0 25px}
+.business-notice p{font-size:14px;line-height:1.8}
+.business-notice .tax-note{font-size:12px;color:#315b57;line-height:1.7}
+.finale-original .legal-links{display:flex;flex-wrap:wrap;gap:13px 26px;margin-top:35px;border-top:1px solid #f4f2e933;padding:23px 0}
+.finale-original .legal-links a{color:inherit;text-decoration:underline;text-underline-offset:5px;font-size:12px;font-weight:700}
+@media(max-width:700px){.business-notice{grid-template-columns:1fr;padding:55px 7%;gap:23px}.business-notice h2{font-size:39px}}
+
 /* Wix-compatible local navigation, without changing the Wix site's own header */
 .compass-navigation{background:#f4f2e9;color:#15272a;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px clamp(18px,4vw,55px);border-bottom:1px solid #1c38352a}
 .compass-navigation .brand{font-size:11px;letter-spacing:.12em;line-height:1.28;font-weight:800;white-space:nowrap}
@@ -899,6 +915,11 @@ class CareerCompassDemo extends HTMLElement {
     investLinks.append(packagesLink,investMail);investmentCopy.append(investLinks);
     investment.append(investmentVisual,investmentCopy);root.append(investment);
 
+    const notice=businessNotice[this.lang],businessSection=this.el("section","business-notice");
+    businessSection.append(this.el("div","label",notice.label));
+    const noticeBody=this.el("div");
+    noticeBody.append(this.el("h2",null,notice.title),this.el("p",null,notice.intro),this.el("p","tax-note",notice.tax));
+    businessSection.append(noticeBody);root.append(businessSection);
     const faqSection=this.el("section","faq-original"),faqHeading=this.el("div","title");
     faqHeading.append(this.el("span","label",more.faqLabel));
     const faqTitle=this.el("h2");faqTitle.append(document.createTextNode(more.faqA),this.el("br"),this.el("em",null,more.faqB));
@@ -932,7 +953,17 @@ class CareerCompassDemo extends HTMLElement {
     const based=this.el("span",null,biographyLocale[this.lang].based);
     const speaking=this.el("span",null,"Deutsch · English · Türkçe");
     contactDetails.append(phone,telegram,email,linkedin,based,speaking);
-    finale.append(contactDetails,this.el("div","foot","© LIFE SCIENCE CAREER COMPASS · "+more.footer));root.append(finale);
+    const legalNav=this.el("nav","legal-links");
+    legalNav.setAttribute("aria-label","Legal information");
+    [["Impressum","/impressum"],["Datenschutzerklärung","/datenschutz"]].forEach(([label,path])=>{
+      const anchor=this.el("a",null,label);anchor.href=path;anchor.target="_top";
+      anchor.addEventListener("click",event=>{
+        event.preventDefault();
+        this.dispatchEvent(new CustomEvent("compassNavigate",{detail:{path,lang:this.lang},bubbles:true,composed:true}));
+      });
+      legalNav.append(anchor);
+    });
+    finale.append(contactDetails,legalNav,this.el("div","foot","© LIFE SCIENCE CAREER COMPASS · "+more.footer));root.append(finale);
 
   }
 }
