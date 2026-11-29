@@ -103,14 +103,14 @@ class CareerCompassServices extends HTMLElement{
   layout.append(options,details);pricing.append(layout);root.append(pricing);show(this.selected);
   const contact=this.node("section","contact");contact.append(this.node("span","eyebrow","DR. FARZANEH HÄHNDEL"),this.node("h2",null,u.contact));
   const cta=this.node("a",null,u.contactAction);cta.href="mailto:Ls.career-compass@mail.de?subject="+encodeURIComponent("Career coaching inquiry");contact.append(cta);
-  const details=this.node("div","contacts");
+  const contactItems=this.node("div","contacts");
   const telephone=this.node("a",null,"☎ +49 157 85331977");telephone.href="tel:+4915785331977";
   const telegram=this.node("a",null,"Telegram: @Lifescience_CareerCompass_DE");telegram.href="https://t.me/Lifescience_CareerCompass_DE";telegram.target="_blank";telegram.rel="noopener noreferrer";
   const email=this.node("a",null,"✉ Ls.career-compass@mail.de");email.href="mailto:Ls.career-compass@mail.de";
   const linkedin=this.node("a",null,"LinkedIn: /in/fhaehndel ↗");linkedin.href="https://www.linkedin.com/in/fhaehndel";linkedin.target="_blank";linkedin.rel="noopener noreferrer";
   const location={de:"In Deutschland ansässig",en:"Based in Germany",tr:"Almanya'da yerleşik"}[this.lang];
-  details.append(telephone,telegram,email,linkedin,this.node("span",null,location),this.node("span",null,"Deutsch · English · Türkçe"));
-  contact.append(details);root.append(contact);
+  contactItems.append(telephone,telegram,email,linkedin,this.node("span",null,location),this.node("span",null,"Deutsch · English · Türkçe"));
+  contact.append(contactItems);root.append(contact);
  }
 }
 if(!customElements.get("career-compass-services"))customElements.define("career-compass-services",CareerCompassServices);
