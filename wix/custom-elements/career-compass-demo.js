@@ -548,7 +548,7 @@ article.hero-original{display:block;position:relative;overflow:hidden;min-height
 .hero-original h1,.hero-original.is-german h1{max-width:53%!important;font-size:clamp(43px,5.1vw,77px)!important;line-height:1.06!important}
 .hero-original.is-german h1{font-size:clamp(41px,4.4vw,70px)!important}
 .hero-original .nameplate,.hero-original.is-german .nameplate{max-width:53%!important}
-@media(max-width:850px){
+@media(max-width:700px){
  .hero-original .stage{min-height:940px!important;height:940px!important;padding:46px 6% 355px!important;justify-content:flex-start!important}
  .hero-original h1,.hero-original.is-german h1{max-width:100%!important;font-size:clamp(43px,9.5vw,68px)!important;margin:28px 0 16px!important}
  .hero-original.is-german h1{font-size:clamp(39px,8.6vw,60px)!important}
