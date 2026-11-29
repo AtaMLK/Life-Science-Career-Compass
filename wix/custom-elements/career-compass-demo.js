@@ -476,6 +476,27 @@ article.hero-original{display:block;position:relative;overflow:hidden;min-height
  .hero-original.is-german .portrait{width:65%;right:7%}
 }
 @media(max-width:400px){.hero-original.is-german h1{font-size:clamp(38px,10vw,46px)}}
+/* Hero readability and aligned photograph: prevent any title from crossing the face. */
+.hero-original .portrait{transform:none!important;right:4%;top:11%;width:39%;height:72%;border-radius:46% 46% 4% 4%}
+.hero-original .side-note{transform:none;right:3%;bottom:7%}
+.hero-original .stage{align-items:flex-start}
+.hero-original h1{max-width:55%;font-size:clamp(44px,5.1vw,83px);line-height:1.04;overflow-wrap:normal;word-break:normal;letter-spacing:-.065em}
+.hero-original .nameplate{max-width:55%}
+.hero-original.is-german h1{max-width:55%;font-size:clamp(40px,4.5vw,73px)}
+@media(max-width:850px){
+ .hero-original .stage{min-height:750px;padding:48px 6% 320px;justify-content:flex-start}
+ .hero-original h1,.hero-original.is-german h1{max-width:100%;font-size:clamp(43px,8vw,72px);margin:28px 0 16px}
+ .hero-original .nameplate,.hero-original.is-german .nameplate{max-width:100%}
+ .hero-original .portrait,.hero-original.is-german .portrait{width:56%;height:285px;top:auto;bottom:22px;right:6%;transform:none}
+ .hero-original .side-note{right:auto;left:6%;bottom:60px;max-width:155px}
+ .hero-original .action{z-index:5}
+}
+@media(max-width:420px){
+ .hero-original .stage{min-height:775px;padding-bottom:335px}
+ .hero-original h1,.hero-original.is-german h1{font-size:clamp(37px,10.8vw,48px)}
+ .hero-original .portrait,.hero-original.is-german .portrait{width:72%;height:285px;right:6%}
+}
+
 /* Wix-compatible local navigation, without changing the Wix site's own header */
 .compass-navigation{background:#f4f2e9;color:#15272a;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px clamp(18px,4vw,55px);border-bottom:1px solid #1c38352a}
 .compass-navigation .brand{font-size:11px;letter-spacing:.12em;line-height:1.28;font-weight:800;white-space:nowrap}
